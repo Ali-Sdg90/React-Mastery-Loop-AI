@@ -1,0 +1,80 @@
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useRef, useState } from "react";
+
+const API_URL = "https://dummyjson.com/posts?limit=5&delay=5000";
+
+export default function RequestLab() {
+    const [posts, setPosts] = useState([]);
+    const [status, setStatus] = useState("loading");
+    const [error, setError] = useState(null);
+
+    const controllerRef = useRef(null);
+
+    let controller;
+
+    const loadPosts = async () => {
+        setStatus("loading");
+        setError("");
+
+        try {
+            const timeoutSignal = AbortSignal.timeout(3000);
+
+            const combinedSignal = AbortSignal.any([
+                controller.signal,
+                timeoutSignal,
+            ]);
+
+            const response = await fetch(API_URL, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${"randomToken"}`,
+                },
+                signal: combinedSignal,
+            });
+
+            if (!response.ok) {
+                throw new Error(`Http error >>${response.status}`);
+            }
+
+            const data = await response.json();
+
+            setPosts(data);
+        } catch (error) {
+            setStatus("error");
+
+            if (error.reason?.name === "TimeoutError") {
+                console.error("TimeoutError");
+            } else if (combinedSignal.aborted) {
+                console.error("combinedSignal.aborted");
+            } else {
+                console.error("error", error);
+            }
+        } finally {
+            setStatus("idle");
+        }
+    };
+
+    useEffect(() => {
+        loadPosts();
+    }, []);
+
+    const cancelRequest = () => {
+        controller = new AbortController();
+    };
+
+    return (
+        <main>
+            <h1>Request Control Lab</h1>
+
+            <button onClick={() => loadPosts()}>Load</button>
+            <button onClick={() => cancelRequest()}>Cancel</button>
+
+            {posts.length &&
+                posts.map((post) => <div key={post.id}>hello</div>)}
+
+            {status !== "idle" && <div>{status}</div>}
+            {error && <div>Error: {error}</div>}
+        </main>
+    );
+}

@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 // import TodoApp from "../challenges/01. React Task Flow/app-v2/TodoApp";
 // import App from "../challenges/challenge-05-notes-comments/app-v3/app.jsx";
-import App from "../challenges/challenge-20/App.jsx";
+import App from "../challenges/challenge-21/App2.jsx";
 // import App from "../challenges/challenge-20/react-crud-pro-template/src/App.jsx";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
