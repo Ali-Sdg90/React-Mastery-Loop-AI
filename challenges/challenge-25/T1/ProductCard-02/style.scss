@@ -1,0 +1,17 @@
+.container {
+    border: 2px solid white;
+    border-radius: 10px;
+
+    .itemName {
+        font-weight: 600;
+    }
+
+    .btn {
+        background-color: rgba(0, 0, 255, 0.372);
+    }
+}
+
+.active {
+    color: green;
+    border-color: green;
+}
