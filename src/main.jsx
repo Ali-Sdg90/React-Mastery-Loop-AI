@@ -4,7 +4,7 @@ import "./index.css";
 // import TodoApp from "../challenges/01. React Task Flow/app-v2/TodoApp";
 // import App from "../challenges/challenge-05-notes-comments/app-v3/app.jsx";
 // import App from "../challenges/challenge-24/App.jsx";
-import App from "../challenges/challenge-25/T1/App";
+import App from "../challenges/challenge-26/App";
 // import App from "../challenges/challenge-20/react-crud-pro-template/src/App.jsx";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
