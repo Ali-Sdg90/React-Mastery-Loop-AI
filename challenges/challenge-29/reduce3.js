@@ -1,0 +1,26 @@
+const products = [
+    { name: "Laptop", category: "electronics", price: 1200 },
+    { name: "Shirt", category: "clothing", price: 40 },
+    { name: "Phone", category: "electronics", price: 800 },
+    { name: "Jeans", category: "clothing", price: 60 },
+    { name: "Book", category: "books", price: 20 },
+    { name: "Mouse", category: "electronics", price: 50 },
+];
+
+const output = products.reduce((prev, product) => {
+    const { category, price } = product;
+
+    if (!prev[category]) {
+        prev[category] = {
+            count: 0,
+            totalPrice: 0,
+        };
+    }
+
+    prev[category].count++;
+    prev[category].totalPrice += price;
+
+    return prev;
+}, {});
+
+console.log(output);
