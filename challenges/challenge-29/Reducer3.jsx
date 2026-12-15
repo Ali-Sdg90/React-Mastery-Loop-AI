@@ -12,14 +12,17 @@ const reducer = (state, action) => {
             error: "DON'T GIMME NEGATIVE NUMBER!",
         };
     }
+
     switch (action.type) {
         case "add":
             return {
                 value: state.value + action.payload,
                 error: null,
             };
+
         case "min":
             console.log(state.value, action.payload);
+
             if (state.value >= action.payload) {
                 return {
                     value: state.value - action.payload,
@@ -27,13 +30,16 @@ const reducer = (state, action) => {
                 };
             } else {
                 console.log("IN");
+
                 return {
                     ...state,
                     error: "MANFI NUMBER IS NO NO!",
                 };
             }
+
         case "reset":
             return reducerData;
+
         default:
             return state;
     }
@@ -41,6 +47,7 @@ const reducer = (state, action) => {
 
 const Reducer2 = () => {
     const [amountValue, setAmountValue] = useState(250);
+    
     const [state, dispatch] = useReducer(reducer, reducerData);
 
     return (
