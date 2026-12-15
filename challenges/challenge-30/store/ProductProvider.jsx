@@ -2,11 +2,17 @@ import { useEffect, useReducer } from "react";
 import { cardContext } from "./ProductContext";
 import { products } from "../constant";
 
+const initialState = {
+    itemCounter: 0,
+    moneyCounter: 0,
+    card: {},
+};
+
 const reducer = (state, action) => {
     const { type, payload } = action;
 
     if (type === "CLEAR_CART") {
-        return {};
+        return initialState;
     }
 
     const { name, price } = products.find(
@@ -88,15 +94,12 @@ const reducer = (state, action) => {
 
         default:
             console.error("Wrong dispatch type");
+            return state;
     }
 };
 
 const ProductProvider = ({ children }) => {
-    const [state, dispatch] = useReducer(reducer, {
-        itemCounter: 0,
-        moneyCounter: 0,
-        card: {},
-    });
+    const [state, dispatch] = useReducer(reducer, initialState);
 
     useEffect(() => {
         console.log("CARD >>", state);
