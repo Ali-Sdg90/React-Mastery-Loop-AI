@@ -5,7 +5,7 @@ import "./index.css";
 // import App from "../challenges/challenge-05-notes-comments/app-v3/app.jsx";
 // import App from "../challenges/challenge-24/App.jsx";
 // import App from "../challenges/challenge-28/App.jsx";
-import App from "../challenges/challenge-31/T3/App";
+import App from "../challenges/challenge-32/App1";
 // import App from "../challenges/challenge-20/react-crud-pro-template/src/App.jsx";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

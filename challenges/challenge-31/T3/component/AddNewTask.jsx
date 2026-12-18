@@ -32,6 +32,7 @@ const AddNewTask = () => {
                         title: input,
                         completed: false,
                     };
+
                     dispatch(addNewTask(newTask));
                     setInput("");
                 }}
