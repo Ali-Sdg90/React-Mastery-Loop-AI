@@ -6,6 +6,7 @@ const ShowItems = ({ page }) => {
         queryKey: ["products", page],
         queryFn: () => getPageData(page),
         staleTime: 60 * 1000,
+        
     });
 
     return (
