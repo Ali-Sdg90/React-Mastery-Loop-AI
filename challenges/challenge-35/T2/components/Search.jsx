@@ -1,13 +1,16 @@
+import DebouncedInput from "../utils/DebouncedInput";
+
 const Search = ({ search, setSearch, setPage }) => {
     return (
         <form>
             <label>
                 Search:
-                <input
+                <DebouncedInput
                     type="text"
-                    value={search}
-                    onChange={(e) => {
-                        setSearch(e.target.value);
+                    defaultValue={search}
+                    delay={500}
+                    onChange={(value) => {
+                        setSearch(value.trim());
                         setPage(1);
                     }}
                 />

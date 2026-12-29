@@ -9,6 +9,7 @@ const Modal = ({ id, setIsModalOpen }) => {
         queryFn: ({ signal }) => getItem(id, signal),
         gcTime: 1000 * 5 * 60,
         staleTime: 1000 * 60,
+        // placeholderData: 
     });
 
     return (
